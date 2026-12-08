@@ -1,0 +1,249 @@
+# Default .dockerignore for a new image.
+#
+# Copy it to the root of the build context as `.dockerignore`.
+#
+# Syntax, which differs from .gitignore:
+#   - A pattern matches from the context root. `**/` matches at any depth.
+#   - A comment starts in the first column.
+#   - The last matching line wins.
+#
+# Sections
+#   0. Allowlist mode, optional
+#   1. Secrets and local config
+#   2. Git and CI
+#   3. Docker files
+#   4. Operating systems, editors and agents
+#   5. Logs, temporary files and local databases
+#   6. Python
+#   7. Node and web
+#   8. Infrastructure and cloud
+#   9. Optional, off by default
+#  10. Project specific
+
+
+# =============================================================================
+# 0. Allowlist mode, optional
+# =============================================================================
+# Excludes everything, then re-includes what the Dockerfile copies, one `!` line
+# per path. It stays first, so the rules below still apply inside those paths.
+
+# *
+# !<path the Dockerfile copies>
+
+
+# =============================================================================
+# 1. Secrets and local config
+# =============================================================================
+# A file copied into a layer stays in the image history.
+
+# Environment variables
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Keys, certificates and keystores. A public certificate that the image needs is
+# re-included in section 10.
+**/*.pem
+**/*.key
+**/*.p8
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.keystore
+
+# Credential files and folders
+**/credentials.json
+**/service-account*.json
+**/.netrc
+**/.pypirc
+**/.aws
+**/.ssh
+**/.gnupg
+
+
+# =============================================================================
+# 2. Git and CI
+# =============================================================================
+# A build that reads the version from Git needs `.git` re-included.
+
+**/.git
+**/.gitignore
+**/.gitattributes
+.github
+.gitlab-ci.yml
+cloudbuild.yaml
+
+
+# =============================================================================
+# 3. Docker files
+# =============================================================================
+# The build still receives the Dockerfile and this file.
+
+**/Dockerfile*
+**/*.Dockerfile
+**/*.dockerignore
+**/compose.yml
+**/compose.yaml
+**/compose.*.yml
+**/compose.*.yaml
+**/docker-compose*.yml
+**/docker-compose*.yaml
+
+
+# =============================================================================
+# 4. Operating systems, editors and agents
+# =============================================================================
+
+**/.DS_Store
+**/._*
+**/Thumbs.db
+**/Desktop.ini
+
+**/.vscode
+**/.idea
+**/.history
+**/*.swp
+**/*.swo
+**/*~
+
+**/.claude
+**/AGENTS.md
+**/CLAUDE.md
+**/CLAUDE.local.md
+
+
+# =============================================================================
+# 5. Logs, temporary files and local databases
+# =============================================================================
+
+**/*.log
+**/*.pid
+**/*.tmp
+**/*.bak
+**/*.orig
+**/*.rej
+**/tmp
+**/.tmp
+
+**/*.db
+**/*.db-journal
+**/*.db-shm
+**/*.db-wal
+**/*.sqlite
+**/*.sqlite3
+
+
+# =============================================================================
+# 6. Python
+# =============================================================================
+
+# Bytecode, virtual environments and packaging
+**/__pycache__
+**/*.py[cod]
+**/.venv
+**/venv
+**/__pypackages__
+**/*.egg-info
+**/.eggs
+
+# Tests, coverage, type checkers and linters
+**/.pytest_cache
+**/.mypy_cache
+**/.pyright
+**/.ruff_cache
+**/.tox
+**/.nox
+**/.hypothesis
+**/.coverage
+**/.coverage.*
+**/coverage.xml
+**/htmlcov
+**/.mutmut-cache
+**/mutants
+**/.ipynb_checkpoints
+
+
+# =============================================================================
+# 7. Node and web
+# =============================================================================
+
+# Dependencies, installed inside the image
+**/node_modules
+**/.npm
+**/.pnpm-store
+**/.yarn/cache
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+
+# Build output, produced inside the image. An image that copies a prebuilt
+# `dist` needs it re-included.
+**/dist
+**/.next
+**/.nuxt
+**/.svelte-kit
+**/.astro
+**/.vite
+**/.turbo
+**/.parcel-cache
+**/.cache
+**/*.tsbuildinfo
+**/.eslintcache
+
+# Test output
+**/coverage
+**/.nyc_output
+**/playwright-report
+**/test-results
+**/.stryker-tmp
+
+# Hosting providers
+**/.vercel
+**/.netlify
+
+
+# =============================================================================
+# 8. Infrastructure and cloud
+# =============================================================================
+
+**/.terraform
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+**/*.tfvars.json
+**/*.tfplan
+**/tfplan
+**/.firebase
+**/.firebaserc
+**/.clasp.json
+**/.clasprc.json
+**/.gcloudignore
+
+
+# =============================================================================
+# 9. Optional, off by default
+# =============================================================================
+# Each pattern here can also match files that a build needs.
+
+# Tests, when no container runs them
+# **/tests
+
+# Docs. A package build can read the README.
+# docs
+# **/*.md
+
+# Folder names shared by build output and source code
+# **/build
+# **/out
+# **/target
+# **/env
+
+# Registry config, which may hold a token
+# **/.npmrc
+
+
+# =============================================================================
+# 10. Project specific
+# =============================================================================
