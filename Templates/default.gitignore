@@ -1,0 +1,341 @@
+# Default .gitignore for a new repository.
+#
+# Copy it to the repository root as `.gitignore`. Git has no trailing comments:
+# every comment goes on its own line.
+#
+# Sections
+#   1. Secrets and local config
+#   2. Operating systems
+#   3. Editors and agents
+#   4. Logs, temporary files and local databases
+#   5. Python
+#   6. Node and web
+#   7. iOS, Swift and Xcode
+#   8. Android, Java and Kotlin
+#   9. Ruby, Go and compiled binaries
+#  10. Infrastructure and cloud
+#  11. Optional, off by default
+#  12. Project specific
+
+
+# =============================================================================
+# 1. Secrets and local config
+# =============================================================================
+# Templates named `*.example` are committed.
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Keys, certificates and keystores. `*.key` also matches Keynote files.
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.certSigningRequest
+*.mobileprovision
+
+# Credential files
+credentials.json
+service-account*.json
+.netrc
+.pypirc
+
+
+# =============================================================================
+# 2. Operating systems
+# =============================================================================
+
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.nfs*
+.Trash-*
+
+
+# =============================================================================
+# 3. Editors and agents
+# =============================================================================
+
+# VS Code and JetBrains
+.vscode/
+.idea/
+*.iml
+.history/
+*.sublime-workspace
+
+# Vim and Emacs
+*.swp
+*.swo
+\#*\#
+.#*
+
+# Per-machine files of coding agents
+.claude/settings.local.json
+.claude/memory/
+.claude/worktrees/
+CLAUDE.local.md
+
+
+# =============================================================================
+# 4. Logs, temporary files and local databases
+# =============================================================================
+
+*.log
+*.pid
+*.seed
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+tmp/
+.tmp/
+
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+
+# =============================================================================
+# 5. Python
+# =============================================================================
+
+# Bytecode and compiled extensions
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+__pypackages__/
+
+# Packaging
+*.egg
+*.egg-info/
+.eggs/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Tests, coverage and mutation testing
+.pytest_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mutmut-cache
+mutants/
+
+# Type checkers and linters
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# Notebooks and schedulers
+.ipynb_checkpoints/
+celerybeat-schedule
+
+
+# =============================================================================
+# 6. Node and web
+# =============================================================================
+
+# Dependencies and package manager caches
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output and framework caches
+dist/
+.next/
+.nuxt/
+.svelte-kit/
+.astro/
+.vite/
+.turbo/
+.parcel-cache/
+.cache/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# Tests, coverage and mutation testing
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+.stryker-tmp/
+reports/mutation/
+
+# Hosting providers
+.vercel/
+.netlify/
+
+
+# =============================================================================
+# 7. iOS, Swift and Xcode
+# =============================================================================
+
+# Per-user state
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+*.xcbkptlist
+*.moved-aside
+
+# Build output and results
+DerivedData/
+.build/
+*.hmap
+*.ipa
+*.dSYM/
+*.dSYM.zip
+*.xcresult/
+timeline.xctimeline
+playground.xcworkspace
+
+# Dependency managers and fastlane
+Carthage/Build/
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+
+
+# =============================================================================
+# 8. Android, Java and Kotlin
+# =============================================================================
+# `*.jar` stays tracked: the Gradle wrapper is one.
+
+.gradle/
+local.properties
+*.class
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+captures/
+.externalNativeBuild/
+.cxx/
+
+
+# =============================================================================
+# 9. Ruby, Go and compiled binaries
+# =============================================================================
+
+.bundle/
+vendor/bundle/
+*.test
+*.o
+
+
+# =============================================================================
+# 10. Infrastructure and cloud
+# =============================================================================
+
+# Terraform. `.terraform.lock.hcl` stays tracked. A `*.tfvars` file with no
+# secrets can be re-included in section 12 with a `!` rule.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+crash.log
+crash.*.log
+
+# Docker
+docker-compose.override.yml
+
+# Firebase
+.firebase/
+.firebaserc
+*-debug.log
+*-debug.*.log
+
+# Google Apps Script
+.clasp.json
+.clasprc.json
+.gas-sync/
+
+
+# =============================================================================
+# 11. Optional, off by default
+# =============================================================================
+# Each pattern here can also match files a project commits. Uncomment only
+# after checking.
+
+# Compiled binaries, committed when a library is vendored
+# *.exe
+# *.dll
+# *.dylib
+
+# Build output of various toolchains
+# build/
+# out/
+# target/
+
+# Virtual environment, also used for per-environment config
+# env/
+
+# CocoaPods dependencies, committed by some projects
+# Pods/
+
+# Local data and private files
+# data/
+# backup/
+# private/
+
+# Registry config, which may hold a token
+# .npmrc
+
+# Editor autocomplete config
+# jsconfig.json
+
+
+# =============================================================================
+# 12. Project specific
+# =============================================================================
