@@ -7,7 +7,7 @@
 # Usage: prune-local-branches.sh [-n] [-y] [root]
 #   -n    dry run: only list what would be deleted
 #   -y    don't ask for confirmation before deleting
-#   root  folder that contains the repos (default: ~/Documents/GitHub)
+#   root  folder that contains the repos (default: PROJECTS_ROOT)
 
 set -u
 
@@ -91,7 +91,7 @@ do
 done
 shift $((OPTIND - 1))
 
-ROOT=${1:-$HOME/Documents/GitHub}
+ROOT=${1:-${PROJECTS_ROOT:?"Set PROJECTS_ROOT or pass the root folder."}}
 
 if [ ! -d "$ROOT" ]
 then
