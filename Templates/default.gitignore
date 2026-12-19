@@ -243,6 +243,7 @@ fastlane/test_output/
 # `*.jar` stays tracked: the Gradle wrapper is one.
 
 .gradle/
+.kotlin/
 local.properties
 *.class
 *.apk
